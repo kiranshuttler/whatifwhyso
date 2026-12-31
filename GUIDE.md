@@ -37,7 +37,7 @@ One story a day, told in three Reels (Part 1, 2, 3), 30 to 50 seconds each. Part
 4. `python3 kit/build.py EPISODE 1 render` for each part (about 90 seconds each).
 
 ## Status marks in PLAN.md
-`[ ]` planned, `[~]` made and waiting for Kiran's yes, `[x]` posted. Commit and push `main` whenever a mark changes, together with that day's `story.py` and `scenes.js`. If a story is still `[~]` when a new daily run starts and it was never approved, do not make another one: say it is still waiting.
+`[ ]` planned, `[~]` made and waiting for Kiran's yes, `[>]` approved and scheduled, `[x]` posted. Commit and push `main` whenever a mark changes, together with that day's `story.py` and `scenes.js`. If a story is still `[~]` when a new daily run starts and it was never approved, do not make another one: say it is still waiting.
 
 ## Files for posting
 Instagram needs a public link to the MP4. Put each day's three files on the `media` branch, which holds only that day: make it fresh as an orphan branch and force-push that branch only. Never force-push `main`. Name them `YYYY-MM-DD-p1.mp4` and so on. Upload each part only shortly before it is posted, so the ending is not visible early.
