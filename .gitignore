@@ -1,0 +1,7 @@
+kit/models/
+episodes/*/build/
+episodes/*/*.mp4
+__pycache__/
+*.log
+*.pid
+chk.jpg

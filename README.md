@@ -1,5 +1,8 @@
 # What If, Why So
 
-Video files for the What If Why So Instagram channel (@_what.if.why.so_).
+Stories for the Instagram channel @_what.if.why.so_, with Whiskers, Iffy and Yuso.
 
-- `ep01-moon-visit.mp4`: What if the Moon came down to visit?
+- `GUIDE.md`: how a day of three Reels is made
+- `PLAN.md`: upcoming stories
+- `kit/`: drawing, voice, music and video tools
+- `episodes/`: the script and scenes of each story
