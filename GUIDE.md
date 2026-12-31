@@ -37,8 +37,17 @@ One story a day, told in three Reels (Part 1, 2, 3), 30 to 50 seconds each. Part
 4. `python3 kit/build.py EPISODE 1 render` for each part (about 90 seconds each, one after another, in the foreground).
 5. Set `COVER` in story.py: for each part, a moment in milliseconds when the title is complete and all eyes are open. Look at the frame before choosing it.
 
+## The week
+Two scheduled tasks share this repo:
+- **Making** (twice a day) makes one story for the next free date and stops once stories are made up to seven days ahead.
+- **Weekly yes** (every evening) stays quiet unless it is Sunday or tomorrow's story is not approved yet. Then it shows Kiran every waiting story, asks for one yes, and posts from that chat.
+
 ## Status marks in PLAN.md
-`[ ]` planned, `[~]` made and waiting for Kiran's yes, `[>]` approved and scheduled, `[x]` posted. Commit and push `main` whenever a mark changes, together with that day's `story.py` and `scenes.js`. If a story is still `[~]` when a new daily run starts and it was never approved, do not make another one: say it is still waiting.
+`[ ]` planned, `[~]` made and waiting for Kiran's yes, `[>]` approved and scheduled, `[x]` posted. Only the weekly task sets `[>]`, and only after his yes. Always `git pull --rebase` before changing PLAN.md, and push right after.
+
+The order in PLAN.md matters: Part 3 of each story teases the next one on the list, so do not reorder stories that are already made.
+
+Other stories depend on `kit/`. Add new drawings and options, but do not change how existing ones look or behave.
 
 ## Posting times
 7:00 AM, 1:00 PM and 5:00 PM, India time. Part 1 ends with "Part two, coming today", Part 2 with "Part three, this evening".
