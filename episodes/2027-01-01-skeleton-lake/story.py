@@ -53,3 +53,4 @@ CAPTIONS={
 1:"What if a frozen lake was hiding hundreds of skeletons? 💀 This one is real: Roopkund, in the Himalayas. Part 1 of 3. Who do you think they were?\n\n#whatif #whyso #roopkund #skeletonlake #himalayas #indianhistory #mystery",
 2:"A round dent on the skulls, and an old mountain song. 🏔️ Is the mystery solved? Part 2 of 3. Part 3 is out tonight!\n\n#whatif #whyso #roopkund #skeletonlake #himalayas #indianhistory #mystery",
 3:"Greek roots, in a Himalayan lake? 🤯 Part 3 of 3. Even today, nobody knows why they were there. What is your theory?\n\nBased on a 2019 DNA study in Nature Communications.\n\n#whatif #whyso #roopkund #skeletonlake #himalayas #indianhistory #mystery"}
+COVER={1:2650,2:3300,3:3050}  # cover frame for Instagram, in milliseconds: title complete, eyes open

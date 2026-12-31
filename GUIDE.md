@@ -34,7 +34,8 @@ One story a day, told in three Reels (Part 1, 2, 3), 30 to 50 seconds each. Part
 1. `sh kit/setup.sh` once in a new workspace.
 2. `python3 kit/build.py EPISODE 1 voice` (then 2 and 3), then `python3 kit/listen.py EPISODE`. Fix misread words with the "spoken text" field.
 3. `python3 kit/build.py EPISODE 1 look` and open `build/p1/look.jpg`. Fix overlaps. Give times to see exact frames: `look 3.2 10.9`.
-4. `python3 kit/build.py EPISODE 1 render` for each part (about 90 seconds each).
+4. `python3 kit/build.py EPISODE 1 render` for each part (about 90 seconds each, one after another, in the foreground).
+5. Set `COVER` in story.py: for each part, a moment in milliseconds when the title is complete and all eyes are open. Look at the frame before choosing it.
 
 ## Status marks in PLAN.md
 `[ ]` planned, `[~]` made and waiting for Kiran's yes, `[>]` approved and scheduled, `[x]` posted. Commit and push `main` whenever a mark changes, together with that day's `story.py` and `scenes.js`. If a story is still `[~]` when a new daily run starts and it was never approved, do not make another one: say it is still waiting.
