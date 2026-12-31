@@ -28,7 +28,7 @@ PARTS={
  ("solved","I","So the mystery is solved!",None,.35),
  ("not","W","That's what everyone thought. Then scientists tested the bones.",None,.4),
  ("wrong","W","And some of these people should not have been there at all.",None,.9),
- ("next","W","Part three, tonight.",None,.6,True)],
+ ("next","W","Part three, this evening.",None,.6,True)],
  scenes=[("hook2","q"),("dent","dent"),("song","song"),("storm","iron"),("solved","solved"),("shadow","wrong")],
  moods=dict(hook2="mystery",dent="mystery",song="calm",storm="tension",solved="wonder",shadow="tension"),
  cues=lambda g,s,T:[("boom",.1,.7),("pop",1.2),("pop",2.6),("whoosh",s["dent"],.5),("pop",g["sword"]["t0"]),("low",g["above"]["t0"],.6),("whoosh",g["above"]["t0"]+1.3,.8),("stamp",g["above"]["t0"]+1.9,.7),("bells",g["song"]["t0"]+.4),("bells",g["king"]["t0"]+.3,.9),("boom",g["king"]["t1"]-.9,.9),("hail",s["storm"]+.2,1,0,g["hail"]["t1"]-s["storm"]),("wind",s["storm"],.8,0,6),("ding",g["hail"]["t0"]+.1),("stamp",g["solved"]["t0"]+.9),("low",g["not"]["t0"]+.3,.8),("crack",g["not"]["t0"]+.9,.7),("heart",g["wrong"]["t0"],.7,0,3.2),("wind",s["shadow"],.8,0,6),("sting",g["next"]["t0"]-.25)]),
@@ -51,6 +51,6 @@ PARTS={
 }
 CAPTIONS={
 1:"What if a frozen lake was hiding hundreds of skeletons? 💀 This one is real: Roopkund, in the Himalayas. Part 1 of 3. Who do you think they were?\n\n#whatif #whyso #roopkund #skeletonlake #himalayas #indianhistory #mystery",
-2:"A round dent on the skulls, and an old mountain song. 🏔️ Is the mystery solved? Part 2 of 3. Part 3 is out tonight!\n\n#whatif #whyso #roopkund #skeletonlake #himalayas #indianhistory #mystery",
+2:"A round dent on the skulls, and an old mountain song. 🏔️ Is the mystery solved? Part 2 of 3. Part 3 is out this evening!\n\n#whatif #whyso #roopkund #skeletonlake #himalayas #indianhistory #mystery",
 3:"Greek roots, in a Himalayan lake? 🤯 Part 3 of 3. Even today, nobody knows why they were there. What is your theory?\n\nBased on a 2019 DNA study in Nature Communications.\n\n#whatif #whyso #roopkund #skeletonlake #himalayas #indianhistory #mystery"}
 COVER={1:2650,2:3300,3:3050}  # cover frame for Instagram, in milliseconds: title complete, eyes open

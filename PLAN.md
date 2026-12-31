@@ -1,7 +1,7 @@
 # Story plan
 Marks: `[ ]` planned, `[~]` made and waiting for a yes, `[>]` approved and scheduled, `[x]` posted. After the list ends, add seven new ideas in the same mix.
 
-- [~] 2027-01-01 Skeleton Lake: the bones at Roopkund (history, geography)
+- [>] 2027-01-01 Skeleton Lake: the bones at Roopkund (history, geography)
 - [ ] 2027-01-02 The Fake Officer: the 1987 Opera House robbery in Bombay, still unsolved (old crime). The "officers" were job applicants who had been fooled; only the unknown leader was the thief.
 - [ ] 2027-01-03 The Village That Left: Kuldhara, Rajasthan (history). Legend, dry wells, earthquake study; nobody is sure.
 - [ ] 2027-01-04 The Uphill Road: Magnetic Hill, Ladakh (geography). An optical illusion.
