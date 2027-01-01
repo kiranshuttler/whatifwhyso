@@ -15,3 +15,6 @@ Marks: `[ ]` planned, `[~]` made and waiting for a yes, `[>]` approved and sched
 - [ ] 2027-01-12 The Red Rain: Kerala, 2001 (geography). The official study found spores of a local alga.
 - [ ] 2027-01-13 The Pillar That Will Not Rust: the iron pillar of Delhi, about 1,600 years old (history, science)
 - [ ] 2027-01-14 The Stones Under the Sand: Mahabalipuram, where the 2004 sea waves uncovered old carvings (history, geography). Treat the 2004 disaster with respect.
+
+## Extra videos (one-offs Kiran asked for; not part of the daily plan)
+- The Honest Captain: the 1980 Bombay Test. Posted 2027-01-01.

@@ -14,7 +14,7 @@ def page(p):
     b=p.chromium.launch(executable_path=CH,args=["--no-sandbox","--disable-background-networking"]); g=b.new_page(); g.on("pageerror",lambda e:print("PAGE ERROR",e)); g.goto(f"http://127.0.0.1:{PORT}/kit/page.html?ep={ep}&p={part}"); g.evaluate("boot()"); return b,g
 def voice():
     import tts,timeline,music
-    P=S.PARTS[part]; tts.make(P["lines"],B+"/wav"); T=timeline.make(P["lines"],P["scenes"],B+"/wav",dict(series=S.SERIES,part=part)); json.dump(T,open(B+"/timeline.json","w")); music.mix(T,B+"/wav",P["moods"],P["cues"],B+"/mix.wav")
+    P=S.PARTS[part]; tts.make(P["lines"],B+"/wav"); T=timeline.make(P["lines"],P["scenes"],B+"/wav",dict(series=S.SERIES,part=part,single=bool(getattr(S,'SINGLE',False))),align=getattr(S,'ALIGN','long')); json.dump(T,open(B+"/timeline.json","w")); music.mix(T,B+"/wav",P["moods"],P["cues"],B+"/mix.wav")
     print(f"part {part}: {T['total']} s",[(a,round(b,1)) for a,b in T["scenes"]])
 def look(ts):
     from playwright.sync_api import sync_playwright
@@ -42,7 +42,7 @@ def render():
     with mp.get_context("fork").Pool(n) as P: P.map(work,list(enumerate(J)),1)
     open(B+"/list.txt","w").write("".join(f"file 'seg/{i:02d}.mp4'\n" for i in range(len(cuts)-1)))
     j=subprocess.run(["ffmpeg","-hide_banner","-i",B+"/mix.wav","-af","loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json","-f","null","-"],capture_output=True,text=True).stderr; m=json.loads(j[j.rindex("{"):j.rindex("}")+1])
-    out=f"{EP}/{S.FILE} - Part {part}.mp4"
+    out=f"{EP}/{S.FILE}.mp4" if getattr(S,"SINGLE",False) else f"{EP}/{S.FILE} - Part {part}.mp4"
     subprocess.run(["ffmpeg","-y","-loglevel","error","-f","concat","-safe","0","-i",B+"/list.txt","-i",B+"/mix.wav","-map","0:v","-map","1:a","-c:v","copy","-af",f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}","-ar","48000","-c:a","aac","-b:a","128k","-movflags","+faststart",out],check=True)
     subprocess.run(["ffmpeg","-v","error","-i",out,"-f","null","-"],check=True); print(subprocess.run(["ffprobe","-v","error","-show_entries","stream=codec_name,width,height,duration","-show_entries","format=size","-of","csv=p=0",out],capture_output=True,text=True).stdout.replace("\n"," "),out)
 if __name__=="__main__":

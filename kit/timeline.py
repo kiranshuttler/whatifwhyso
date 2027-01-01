@@ -1,6 +1,31 @@
 import re,json,numpy as np,soundfile as sf
 SR=48000;FPS=30
-def make(lines,scenes,wav,meta,tail=1.6):
+def wgt(x,near=True):
+    y=re.sub(r"\W","",x); return (4.2*len(y) if near and y.isdigit() else len(y))+1.6   # spoken numbers are long
+def quiet(a,th=.055,mn=4):
+    f=SR//100; e=np.array([np.abs(a[i:i+f]).max() for i in range(0,len(a),f)])<th; out=[]; i=0
+    while i<len(e):
+        if e[i]:
+            j=i
+            while j<len(e) and e[j]: j+=1
+            if i>3 and j<len(e)-6 and j-i>=mn: out.append((j-i,i/100,j/100))
+            i=j
+        else: i+=1
+    return sorted(sil_ for sil_ in out)[::-1][:12]
+def pick(sil,segs,d):
+    # ALIGN="near": of all pauses, take the ones closest to where each phrase should end
+    from itertools import combinations
+    w=np.array([sum(wgt(x) for x in s.split()) for s in segs]); p=np.cumsum(w)[:-1]/w.sum(); tot=sum(s[0] for s in sil)/100; sp=d-tot; best=None
+    for c in combinations(sorted(sil,key=lambda s:s[1]),len(segs)-1):
+        e=0
+        for q,s in zip(p,c):
+            said=s[1]-sum(x[2]-x[1] for x in sil if x[1]<s[1]); e+=(said/sp-q)**2*400-min(s[0],40)*.012
+        if best is None or e<best[0]: best=(e,c)
+    if not best: return []
+    for q,s in zip(p,best[1]):
+        if abs((s[1]-sum(x[2]-x[1] for x in sil if x[1]<s[1]))/sp-q)>.13: return None   # no pause fits: spread the words evenly
+    return list(best[1])
+def make(lines,scenes,wav,meta,tail=1.6,align="long"):
     t=.12;L=[]
     for l in lines:
         id,sp,cap,tts,gap=l[:5]; a,_=sf.read(f"{wav}/{id}.wav",dtype="float32"); d=len(a)/SR; hop=SR//FPS; n=int(np.ceil(len(a)/hop))
@@ -15,10 +40,11 @@ def make(lines,scenes,wav,meta,tail=1.6):
                 i=j
             else: i+=1
         cuts=sorted(sorted(sil,reverse=True)[:len(segs)-1],key=lambda s:s[1])
+        if align=='near' and len(segs)>1: cuts=pick(quiet(a),segs,d) or []
         if len(cuts)<len(segs)-1: segs=[cap];cuts=[]
         b=[0]+[x for c in cuts for x in (c[1],c[2])]+[d-.05]; words=[]
         for k,s in enumerate(segs):
-            ws=s.split(); w=np.array([len(re.sub(r"\W","",x))+1.6 for x in ws]); c=np.concatenate([[0],np.cumsum(w)/w.sum()])
+            ws=s.split(); w=np.array([wgt(x,align=='near') for x in ws]); c=np.concatenate([[0],np.cumsum(w)/w.sum()])
             for q,x in enumerate(ws): words.append([x,round(t+b[2*k]+c[q]*(b[2*k+1]-b[2*k]),3)])
         ln=lambda c:sum(len(y[0])+1 for y in c)-1; ph=[[]]
         for x in words:

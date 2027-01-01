@@ -37,6 +37,9 @@ One story a day, told in three Reels (Part 1, 2, 3), 30 to 50 seconds each. Part
 4. `python3 kit/build.py EPISODE 1 render` for each part (about 90 seconds each, one after another, in the foreground).
 5. Set `COVER` in story.py: for each part, a moment in milliseconds when the title is complete and all eyes are open. Look at the frame before choosing it.
 
+## Single videos
+For one full video instead of three parts, set `SINGLE=True` in story.py and use only part 1 (see `episodes/extra-2027-01-01-honest-captain`). Name the folder `extra-DATE-name`, and do not add it to the dated list in PLAN.md. `ALIGN="near"` in story.py matches captions to the voice better when a line has several pauses. Stories about living people: only well-documented facts, fair to everyone, no faces, no guesses about motives, and leave families out.
+
 ## The week
 Two scheduled tasks share this repo:
 - **Making** (twice a day) makes one story for the next free date and stops once stories are made up to seven days ahead.
