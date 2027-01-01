@@ -7,7 +7,7 @@ const wt=(id,n)=>{let k=0;for(const ch of LN[id].chunks)for(const w of ch){if(k+
 function say(sp,t){for(const l of T.lines)if(l.sp==sp&&t>=l.t0&&t<=l.t1+.05){const f=(t-l.t0)*30,i=Math.floor(f);return cl(lerp(l.env[i]||0,l.env[i+1]||0,f-i))}return 0}
 const talking=(sp,t)=>T.lines.some(l=>l.sp==sp&&t>=l.t0-.1&&t<=l.t1+.1);
 const cam=(c,s,cx,cy,dx,dy,fn,rot=0)=>{c.save();c.translate(540+dx,960+dy);c.scale(s,s);c.rotate(rot);c.translate(-cx,-cy);fn();c.restore()};
-const COL={N:'#ffcb5b',W:'#ffcb5b',I:'#ff9d78',Y:'#a6e2c2',M:'#ffe9a8'};
+const COL={N:'#ffcb5b',W:'#ffcb5b',I:'#ff9d78',Y:'#a6e2c2',M:'#ffe9a8',P:'#ffc062',B:'#8fe8d6',U:'#ffc4a0',Z:'#cfd8ff'};
 function captions(c,t){for(const l of T.lines){if(l.nocap)continue;l.chunks.forEach((ch,i)=>{const nx=l.chunks[i+1],a=ch[0][1]-.06,b=nx?nx[0][1]-.06:l.t1+.22;if(t<a||t>=b)return;
   const sz=76;c.save();c.font=`800 ${sz}px "Baloo 2"`;const sp=c.measureText(' ').width,ws=ch.map(w=>c.measureText(w[0]).width),tot=ws.reduce((x,y)=>x+y,0)+sp*(ws.length-1);
   let rows=[ws.map((_,q)=>q)];if(tot>820){let best=1e9,cut=1;for(let q=1;q<ws.length;q++){const A=ws.slice(0,q).reduce((x,y)=>x+y,0)+sp*(q-1),B=ws.slice(q).reduce((x,y)=>x+y,0)+sp*(ws.length-q-1);if(Math.max(A,B)<best){best=Math.max(A,B);cut=q}}rows=[ws.map((_,q)=>q).slice(0,cut),ws.map((_,q)=>q).slice(cut)]}

@@ -20,6 +20,8 @@ Every story changes ONE impossible thing about the world and then plays it out:
 
 Whiskers, Iffy and Yuso are **in** the story. They cause it, run from it, argue and fix it. They do not stand in front of it and report. Use jokes, mistakes and feelings.
 
+**Copy the spirit of `episodes/extra-2027-01-02-mind-screen`**: a made-up world, jokes every few seconds, characters with faces and voices of their own, a twist, then one short real fact.
+
 Test before drawing anything: if the script still works after you delete the "what if", it is a documentary. Start again.
 
 Three parts: Part 1 shows the change and ends when it goes wrong. Part 2 makes it much worse and ends at the worst moment. Part 3 has the twist, the fix and the why so.
@@ -37,6 +39,7 @@ Three parts: Part 1 shows the change and ends when it goes wrong. Part 2 makes i
 
 - `kit/art.js`: helpers (`seg`, `eio`, `back`, `lerp`, `cl`, `line`, `circ`, `ell`, `rr`, `lg`, `rg`, `glow`, `at`, `txt`), `sky`, `moon`, `town`, `wall`, `water`, `fish`, `palm`, `pot`, `iffy`, `iffyBack`, `yuso`, `laddu`, `spark`, `heart`.
 - `kit/cast.js`: `whiskers`, hand props (`lantern`, `magnifier`, `umbrella`), `skull`, `bone`, `rangerBack`, `himal` (night, day, storm, old), `snow`, `hail`, `badge`, `stamp`, `cross`, `card`, `board`, `helix`. Add new reusable drawings here.
+- Invented people and the big screen (`kit/cast.js`): `cric` with `face:{mood}` and `skn`, `pface`, `bucket`, `bigscreen`, `dots`, `bolt`. Extra voices in story.py: P, B, U, Z. Extra sounds: zap, bonk, cheer, ha.
 - `kit/engine.js`: `SC` scenes, `TR` transitions, `LN.id.t0/t1`, `wt(id,n)` = time of the n-th word, `ST`/`EN` = scene start/end, `say(speaker,t)` for lip sync, `title`, `nextPart`.
 - Sound cues: pop, boom, sting, whoosh, wind, ding, low, stamp, step, crack, hail, heart, tick, bells. Moods: mystery, tension, wonder, calm, silent.
 

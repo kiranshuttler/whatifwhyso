@@ -3,7 +3,8 @@ from fractions import Fraction
 from scipy.signal import resample_poly
 SR=48000; MODELS=os.environ.get("KIT_MODELS",os.path.join(os.path.dirname(os.path.abspath(__file__)),"models"))
 # voice, speed, pitch shift in semitones
-VO={"N":("af_heart",.93,0),"W":("am_puck",.93,1.4),"I":("af_bella",.80,3.6),"Y":("bm_george",.88,-0.6),"M":("am_fenrir",.92,-2.2)}
+VO={"N":("af_heart",.93,0),"W":("am_puck",.93,1.4),"I":("af_bella",.80,3.6),"Y":("bm_george",.88,-0.6),"M":("am_fenrir",.92,-2.2),
+    "P":("am_fenrir",.98,-1.0),"B":("am_michael",1.02,1.6),"U":("am_liam",1.0,1.0),"Z":("bm_daniel",.86,-2.4)}  # P batter, B bowler, U fan, Z boss
 def make(lines,out):
     from kokoro_onnx import Kokoro
     k=Kokoro(f"{MODELS}/kokoro.onnx",f"{MODELS}/voices.bin"); os.makedirs(out,exist_ok=True)

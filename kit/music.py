@@ -56,12 +56,16 @@ def mix(T,wav,moods,cues,out):
         elif kind=="tick":
             d=d or 2
             for q in range(int(d/.12)): add(X,t+q*.12,noise(.02,2000,6000)*np.exp(-200*tt(.02)),.2*v,p)
+        elif kind=="zap": d=d or .6;u=tt(d);add(X,t,noise(d,900,7000)*(np.sin(2*np.pi*31*u)>0)*np.exp(-2.2*u),.3*v,p);add(X,t,sweep(1800,90,d,5),.16*v,p)
+        elif kind=="bonk": add(X,t,sweep(620,190,.3,11),.34*v,p);add(X,t,noise(.05,400,2500)*np.exp(-60*tt(.05)),.3*v,p)
+        elif kind=="cheer": d=d or 2;u=tt(d);add(X,t,noise(d,450,2600)*(.7+.3*np.sin(2*np.pi*5.3*u))*np.minimum(1,u/.25)*np.minimum(1,(d-u)/.8),.26*v,p)
+        elif kind=="ha": [add(X,t+q*.15,noise(.11,500,1900)*np.sin(np.pi*tt(.11)/.11),.3*v*(1-q*.09),(-.4,.4)[q%2]) for q in range(7)]
         elif kind=="bells": [add(X,t+k*.3,kal(m,1.2),.12*v,(-.3,.3)[k%2]) for k,m in enumerate((76,79,76,81,76,79,83,81))]
     for c in cues(g,dict((a,b) for a,b in sc),T): fx(*c)
     pan=dict(N=0,W=0,I=-.12,Y=.12,M=.05)
     for l in T["lines"]:
         a,_=sf.read(f"{wav}/{l['id']}.wav",dtype="float64"); a=sosfilt(butter(2,75,"high",fs=SR,output="sos"),a); a*=.115/np.sqrt((a[np.abs(a)>.02]**2).mean()); a=np.tanh(a*1.6)/1.6
-        add(V,l["t0"],a,1,pan[l["sp"]]); add(RV,l["t0"],a,.08)
+        add(V,l["t0"],a,1,pan.get(l["sp"],0)); add(RV,l["t0"],a,.08)
     ir=R.standard_normal((int(1.9*SR),2))*np.exp(-3.8*tt(1.9))[:,None]; ir=sosfilt(butter(1,[250,5200],"band",fs=SR,output="sos"),ir,axis=0); ir/=np.sqrt((ir**2).sum(0))
     rev=lambda b:np.stack([fftconvolve(b[:,c],ir[:,c])[:N] for c in(0,1)],1)
     e=sosfilt(butter(1,3.2,fs=SR,output="sos"),np.abs(V).max(1)); k=np.clip(e/.06,0,1)
