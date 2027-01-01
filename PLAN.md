@@ -1,20 +1,19 @@
 # Story plan
-Marks: `[ ]` planned, `[~]` made and waiting for a yes, `[>]` approved and scheduled, `[x]` posted. When fewer than five planned stories are left, add seven new ideas in the same mix.
+Marks: `[ ]` planned, `[~]` made and waiting for a yes, `[>]` approved and scheduled, `[x]` posted. When fewer than five planned stories are left, add seven new ideas in the same mix. Every idea must follow "The concept" in GUIDE.md.
 
 - [x] 2027-01-01 Skeleton Lake: the bones at Roopkund (history, geography)
 - [~] 2027-01-02 The Fake Officer: the 1987 Opera House robbery in Bombay, still unsolved (old crime). The "officers" were job applicants who had been fooled; only the unknown leader was the thief.
 - [~] 2027-01-03 The Village That Left: Kuldhara, Rajasthan (history). Legend of one night, but 37 people still lived there in 1890; dry wells, hard taxes, an earthquake study that other researchers dispute; nobody is sure.
-- [ ] 2027-01-04 The Uphill Road: Magnetic Hill, Ladakh (geography). An optical illusion.
-- [ ] 2027-01-05 The Statue That Went to Court: the Pathur Nataraja, stolen in 1976, returned from London in 1991 (old crime, history)
-- [ ] 2027-01-06 The Bridges That Grow: living root bridges of Meghalaya (geography)
-- [ ] 2027-01-07 The Writing Nobody Can Read: the Indus script (history)
-- [ ] 2027-01-08 The Prince Who Came Back: the Bhawal case, Bengal (old crime, history). Reported dead in Darjeeling in 1909, a man returned in the 1920s; he won in court in 1936, 1940 and 1946. Leave out the illness and the claims against his family.
-- [ ] 2027-01-09 The Lake From Space: Lonar crater, Maharashtra (geography). Made by a meteorite, turned pink in 2020; its age is still argued about.
-- [ ] 2027-01-10 The Hedge That Vanished: the Great Hedge of India (history). A thorn hedge over 1,000 miles long to guard the salt tax, left in 1879, then forgotten until a writer went looking for it.
-- [ ] 2027-01-11 The Diamond in the Shoe: the Jacob Diamond, Hyderabad (old crime, history). An 1891 court case, then a paperweight; now with the Government of India.
-- [ ] 2027-01-12 The Red Rain: Kerala, 2001 (geography). The official study found spores of a local alga.
-- [ ] 2027-01-13 The Pillar That Will Not Rust: the iron pillar of Delhi, about 1,600 years old (history, science)
-- [ ] 2027-01-14 The Stones Under the Sand: Mahabalipuram, where the 2004 sea waves uncovered old carvings (history, geography). Treat the 2004 disaster with respect.
+- [ ] 2027-01-04 What if one road switched gravity off? A road in Ladakh starts pulling things uphill, then the whole town floats after it. Why so: Magnetic Hill is a trick of the eye.
+- [ ] 2027-01-05 What if chillies never came to India? Iffy wakes up in a world with no spice: vada pav cries, pickles go on strike. Why so: chillies came from the Americas, only about 500 years ago.
+- [ ] 2027-01-06 What if a thief stole everyone's shadow? A crime story: Whiskers is the detective, the noon sun is the key witness. Why so: what a shadow really is, and why some Indian cities have a zero shadow day.
+- [ ] 2027-01-07 What if India was still an island? Trains need sails, and the Himalayas are missing. Why so: India really was an island that crashed into Asia.
+- [ ] 2027-01-08 What if nobody had invented zero? Exams, phones and cricket scores fall apart. Why so: how zero became a number in India.
+- [ ] 2027-01-09 What if dinosaurs still lived in Gujarat? School bus, traffic police, garba night. Why so: real dinosaur nests and bones were found there.
+- [ ] 2027-01-10 What if the Indus people sent us a voice note? 4,000 years late, and nobody can read the text with it. Why so: their writing is still unread.
+- [ ] 2027-01-11 What if the Himalayas went on holiday? The cold wind walks in, the rivers pack their bags. Why so: what the mountains block and feed.
+- [ ] 2027-01-12 What if a famous diamond could run away? Everyone it ever lived with starts chasing it. Why so: one real diamond was once kept in a shoe.
+- [ ] 2027-01-13 What if every lie made your nose ring like a bell? A wedding, a cricket umpire and a court. Why so: why people cannot spot lies well.
 
 ## Extra videos (one-offs Kiran asked for; not part of the daily plan)
 - The Honest Captain: the 1980 Bombay Test. Posted 2027-01-01.

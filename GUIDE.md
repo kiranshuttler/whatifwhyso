@@ -7,13 +7,30 @@ One story a day, told in three Reels (Part 1, 2, 3), 30 to 50 seconds each. Part
 - **Iffy** (I): curious girl with a question-mark curl. Asks what the viewer is thinking.
 - **Yuso** (Y): wise old snail. Explains the clue or the science.
 
+## The concept (read this first)
+Kiran said it plainly on 1 January 2027: the channel is **What if**, and it needs **imagination**. A true story with a "What if" line on top is a documentary, and he found it boring. Older Reels that fit: what if the monsoon forgot its way, what if satellite clocks were one second off, what if the Delhi iron pillar rusted.
+
+Every story changes ONE impossible thing about the world and then plays it out:
+1. **What if:** the impossible change, shown in the first three seconds, not explained.
+2. **Then:** three things that happen because of it, each bigger and funnier than the last. We see them happen. Everyday Indian life makes them funny: trains, chai, exams, weddings, traffic, cricket, aunties, scooters.
+3. **Trouble:** the change goes too far. Something the characters want is now at risk.
+4. **Twist:** a surprise the viewer did not guess.
+5. **Why so:** ONE real fact, in one or two lines, that says why our world is not like this. This is the only documentary part.
+6. **Your turn:** a question that makes people write their own "what if".
+
+Whiskers, Iffy and Yuso are **in** the story. They cause it, run from it, argue and fix it. They do not stand in front of it and report. Use jokes, mistakes and feelings.
+
+Test before drawing anything: if the script still works after you delete the "what if", it is a documentary. Start again.
+
+Three parts: Part 1 shows the change and ends when it goes wrong. Part 2 makes it much worse and ends at the worst moment. Part 3 has the twist, the fix and the why so.
+
 ## Story rules
-- True stories only: Indian history, geography, and old crime mysteries. Check every fact against at least two good sources (a museum, a journal, a court record, a national newspaper, an encyclopedia). Say "legend says" for legends and "nobody knows" when nobody knows.
-- Crime: only old, well-documented cases. Never accuse a living person, never name victims or private people, no gore, no methods anyone could copy. Do not copy film scenes, film characters or songs.
-- Avoid religion against religion, caste, party politics and disputed borders. Never draw a map of India or its borders. Treat faith, gods and human remains with respect.
-- Do not draw real people's faces. Use figures seen from behind, or silhouettes.
-- Simple words, short lines. Part 1: the strange fact, then a question. Part 2: a clue that seems to solve it, then a twist. Part 3: the answer, or why it is still open, then "What do you think?" and a true one-line teaser for tomorrow.
-- The first line is the hook. Show the title from the first frame.
+- Themes: Indian history, geography, crime and mystery, science, food, cricket, daily life.
+- The imagined part must be clearly imagined. The "why so" fact must be true: check it against at least two good sources.
+- Never put a real living person in an invented scene. Use made-up people or objects that come alive. Real cases only from long ago, with no gore and no blame.
+- Do not copy films, film characters or songs. Avoid religion against religion, caste, party politics and disputed borders. Never draw a map of India or its borders. Treat faith, gods and human remains with respect.
+- Do not draw real people's faces.
+- Simple words, short lines. Show the title from the first frame. Part 3 ends with a one-line teaser for tomorrow's "what if".
 
 ## Files
 `episodes/YYYY-MM-DD-name/story.py` (lines, scenes, moods, sound cues, Instagram captions) and `scenes.js` (drawings). Start by copying the newest episode and read both files fully: they show every pattern. Reuse old drawings where they fit, but give each day its own setting and colours.
