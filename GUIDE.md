@@ -12,27 +12,39 @@ Kiran said it plainly on 1 January 2027: the channel is **What if**, and it need
 
 Every story changes ONE impossible thing about the world and then plays it out:
 1. **What if:** the impossible change, shown in the first three seconds, not explained.
-2. **Then:** three things that happen because of it, each bigger and funnier than the last. We see them happen. Everyday Indian life makes them funny: trains, chai, exams, weddings, traffic, cricket, aunties, scooters.
+2. **Then:** three things that happen because of it, each bigger than the last. We see them happen, and someone we care about is at risk.
 3. **Trouble:** the change goes too far. Something the characters want is now at risk.
 4. **Twist:** a surprise the viewer did not guess.
 5. **Why so:** ONE real fact, in one or two lines, that says why our world is not like this. This is the only documentary part.
 6. **Your turn:** a question that makes people write their own "what if".
 
-Whiskers, Iffy and Yuso are **in** the story. They cause it, run from it, argue and fix it. They do not stand in front of it and report. Use jokes, mistakes and feelings.
+**Tone: serious, dramatic, emotional.** On 1 January 2027 Kiran called a funny cartoon version (`extra-2027-01-02-mind-screen`) too silly and childish. No slapstick, no joke voices, no gags. Think of a short film: big stakes, hard choices, real feelings, a twist that hurts or surprises, and a last question that people will argue about.
 
-**Copy the spirit of `episodes/extra-2027-01-02-mind-screen`**: a made-up world, jokes every few seconds, characters with faces and voices of their own, a twist, then one short real fact.
+**Look: film style.** Use `kit/epic.js` (see "Film style" below), not the cartoon drawings. Whiskers, Iffy and Yuso stay out of serious stories unless Kiran asks for them.
+
+**Copy `episodes/extra-2027-01-02-karna-yes`**: its script, pace, look, music and captions.
 
 Test before drawing anything: if the script still works after you delete the "what if", it is a documentary. Start again.
 
 Three parts: Part 1 shows the change and ends when it goes wrong. Part 2 makes it much worse and ends at the worst moment. Part 3 has the twist, the fix and the why so.
 
 ## Story rules
-- Themes: Indian history, geography, crime and mystery, science, food, cricket, daily life.
+- Themes: the Mahabharata and the Ramayana first, then Indian history, geography, old crimes and mysteries, science.
+- The epics: tell them with respect. Show gods calm and dignified, never as a joke, and never change what they stand for. Say "in the story we know" before the change, and name the book and part for the real fact. Popular versions differ from Valmiki and Vyasa: check which one a detail comes from.
 - The imagined part must be clearly imagined. The "why so" fact must be true: check it against at least two good sources.
 - Never put a real living person in an invented scene. Use made-up people or objects that come alive. Real cases only from long ago, with no gore and no blame.
 - Do not copy films, film characters or songs. Avoid religion against religion, caste, party politics and disputed borders. Never draw a map of India or its borders. Treat faith, gods and human remains with respect.
 - Do not draw real people's faces.
 - Simple words, short lines. Show the title from the first frame. Part 3 ends with a one-line teaser for tomorrow's "what if".
+
+## Film style (`kit/epic.js`)
+Start scenes.js with `epicMode();` (film captions and titles). One film can run 60 to 89 seconds; a part 30 to 50. Keep every Reel under 90 seconds.
+- `man` (full figure: `who` karna, krishna, arjuna, duryo, bhima, yudhi, nakula, sahadeva, or your own colours; `back`, `sit`, `walk`, `cape`, `crown`, arms with `reach`), `bust` (close-up face: eye, brow, smile, open, tear, veil, beard), `bowDown`, `hand`.
+- `lit(c, draw, {rim, dx, dy, a})` puts light on one edge of a dark figure. Use it for every person. Light must come from the side where the sun or lamp is.
+- Places and props: `eSky`, `eSun`, `rays`, `streaks`, `ridge`, `army`, `arrows`, `chariot`, `horse`, `wheel`, `bowShape`, `gada`, `throne`, `tent`, `torch`, `diya`, `trees`, `rain`, `petals`, `dust`, `embers`, `haze`, `foot`, `grade`, `flash`, `mukut`, `gtxt`.
+- Voices: E storyteller, KR, KA (men), KU (woman). Write Indian names as `{Karna}` in the spoken text and add new ones to NAMES in `kit/tts.py`.
+- Music: moods `e_open`, `e_krishna`, `e_twist`, `e_rise`, `e_war`, `e_glory`, `e_sad`, `e_none`.
+- Crowds and shadows never get grinning faces.
 
 ## Files
 `episodes/YYYY-MM-DD-name/story.py` (lines, scenes, moods, sound cues, Instagram captions) and `scenes.js` (drawings). Start by copying the newest episode and read both files fully: they show every pattern. Reuse old drawings where they fit, but give each day its own setting and colours.

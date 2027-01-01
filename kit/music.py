@@ -20,6 +20,8 @@ def mix(T,wav,moods,cues,out):
     PR=dict(mystery=[Am,F,Dm,E],tension=[Am,E],wonder=[C_,G,Am,F],calm=[F,C_,Dm,Am])
     mood=lambda t:next(moods.get(n,"mystery") for n,s in reversed(sc) if t>=s-.01 or s==0)
     beat=.6;bar=4*beat;i=0;t=0;P=[0,2,1,3,2,3,1,2]
+    if any(str(m).startswith("e_") for m in moods.values()):
+        import score; score.make(T,moods,sc,add,M,R); t=T["total"]
     while t<T["total"]-1.2:
         m=mood(t)
         if m!="silent":
