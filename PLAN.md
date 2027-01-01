@@ -18,4 +18,4 @@ Marks: `[ ]` planned, `[~]` made and waiting for a yes, `[>]` approved and sched
 ## Extra videos (one-offs Kiran asked for; not part of the daily plan)
 - The Honest Captain: the 1980 Bombay Test. Posted 2027-01-01.
 - The Mind Reading Screen: what if the stadium screen showed every player's thoughts? Made on 2027-01-01. Kiran found it too silly and childish: not posted, do not copy its style.
-- What if Karna said yes? The Mahabharata, film style. Made on 2027-01-01, not posted yet. It is handled only in the chat where it was made, not by the daily tasks.
+- What if Karna said yes? The Mahabharata, film style. Posted 2027-01-01. Kiran approved this style: follow it.
