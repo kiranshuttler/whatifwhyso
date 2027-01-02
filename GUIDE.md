@@ -9,6 +9,7 @@ One story a day, told in three Reels (Part 1, 2, 3), 30 to 50 seconds each. Part
 
 ## Kiran's decisions on 2 January 2027 (these come before anything older in this file)
 - **One full film per story. No parts.** Split into parts only when a film would be longer than 3 minutes. (Instagram recommends Reels to new people only up to 3 minutes.)
+- **HOLD on the Tamil, Telugu, Kannada and Hindi voices (Kiran, 2 January, 9 PM: "Voice doesn't seem natural").** Do not voice, render, ask about or post films in these four languages with the voices in `kit/indic.py`. Until a new voice is set up here, make the English film and write langs.py, and stop there. The chat where the films are made is choosing the new voice with Kiran.
 - **Popular Indian stories first.** "What if Karna said yes?" got the most views of all films: famous people, a famous moment, one changed choice, real emotion. Choose stories that everyone in India already knows.
 - **Every film in five languages:** English, Hindi, Tamil, Telugu, Kannada. Same drawings, own voice, own words on screen in the language's own script.
 - **Everyday spoken language**, the way people talk at home, not textbook language. Use the name people really use there: தர்மர், ధర్మరాజు, ಧರ್ಮರಾಯ, युधिष्ठिर.
