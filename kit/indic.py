@@ -7,11 +7,11 @@ from scipy.signal import resample_poly,butter,sosfilt
 _l=torch.load; torch.load=lambda *a,**k:_l(*a,**{**k,"weights_only":False})
 import TTS.utils.synthesizer as M
 R=os.environ.get("KIT_INDIC",os.path.join(os.path.dirname(os.path.abspath(__file__)),"models","indic")); SR=48000
-# speaker: (voice, slowness, pitch shift in semitones). E storyteller, KR Krishna, KA Karna, KU woman, YU Yudhishthira, DU Duryodhana, SH Shakuni, DR Draupadi, VY Vyasa
-VO={"ta":dict(E=("male",.86,-1.2),KR=("male",.9,1.4),KA=("male",.9,.2),KU=("female",1.0,-1.0),YU=("male",.92,.6),DU=("male",.84,-2.4),SH=("male",.86,2.4),DR=("female",.92,-.6),VY=("male",1.0,-2.6)),
-    "te":dict(E=("male",.84,-4.2),KR=("male",.92,-1.0),KA=("male",.9,-2.8),KU=("female",1.0,-1.6),YU=("male",.92,-2.2),DU=("male",.82,-5.2),SH=("male",.88,-.2),DR=("female",.92,-1.2),VY=("male",.96,-5.4)),
-    "kn":dict(E=("male",.84,-.4),KR=("male",.9,2.0),KA=("male",.9,.9),KU=("female",1.0,-1.8),YU=("male",.92,1.3),DU=("male",.84,-1.8),SH=("male",.86,3.0),DR=("female",.92,-1.2),VY=("male",1.0,-2.0)),
-    "hi":dict(E=("male",.94,-.5),KR=("male",1.0,2.0),KA=("male",1.0,.9),KU=("female",1.04,-.6),YU=("male",1.0,1.3),DU=("male",.94,-1.9),SH=("male",.94,3.0),DR=("female",.96,0),VY=("male",1.06,-2.0))}
+# speaker: (voice, slowness, pitch shift in semitones). E storyteller, KR Krishna, KA Karna, KU woman, YU Yudhishthira, DU Duryodhana, SH Shakuni, DR Draupadi, VY Vyasa, AB young man (Abhimanyu)
+VO={"ta":dict(E=("male",.86,-1.2),KR=("male",.9,1.4),KA=("male",.9,.2),KU=("female",1.0,-1.0),YU=("male",.92,.6),DU=("male",.84,-2.4),SH=("male",.86,2.4),DR=("female",.92,-.6),VY=("male",1.0,-2.6),AB=("male",.92,2.0)),
+    "te":dict(E=("male",.84,-4.2),KR=("male",.92,-1.0),KA=("male",.9,-2.8),KU=("female",1.0,-1.6),YU=("male",.92,-2.2),DU=("male",.82,-5.2),SH=("male",.88,-.2),DR=("female",.92,-1.2),VY=("male",.96,-5.4),AB=("male",.92,-.4)),
+    "kn":dict(E=("male",.84,-.4),KR=("male",.9,2.0),KA=("male",.9,.9),KU=("female",1.0,-1.8),YU=("male",.92,1.3),DU=("male",.84,-1.8),SH=("male",.86,3.0),DR=("female",.92,-1.2),VY=("male",1.0,-2.0),AB=("male",.92,2.6)),
+    "hi":dict(E=("male",.94,-.5),KR=("male",1.0,2.0),KA=("male",1.0,.9),KU=("female",1.04,-.6),YU=("male",1.0,1.3),DU=("male",.94,-1.9),SH=("male",.94,3.0),DR=("female",.96,0),VY=("male",1.06,-2.0),AB=("male",1.0,2.6))}
 def fix(o,b):
     if isinstance(o,dict): return {k:fix(v,b) for k,v in o.items()}
     if isinstance(o,list): return [fix(v,b) for v in o]
