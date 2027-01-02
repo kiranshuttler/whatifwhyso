@@ -7,6 +7,20 @@ One story a day, told in three Reels (Part 1, 2, 3), 30 to 50 seconds each. Part
 - **Iffy** (I): curious girl with a question-mark curl. Asks what the viewer is thinking.
 - **Yuso** (Y): wise old snail. Explains the clue or the science.
 
+## Kiran's decisions on 2 January 2027 (these come before anything older in this file)
+- **One full film per story. No parts.** Split into parts only when a film would be longer than 3 minutes. (Instagram recommends Reels to new people only up to 3 minutes.)
+- **Popular Indian stories first.** "What if Karna said yes?" got the most views of all films: famous people, a famous moment, one changed choice, real emotion. Choose stories that everyone in India already knows.
+- **Every film in five languages:** English, Hindi, Tamil, Telugu, Kannada. Same drawings, own voice, own words on screen in the language's own script.
+- **Everyday spoken language**, the way people talk at home, not textbook language. Use the name people really use there: தர்மர், ధర్మరాజు, ಧರ್ಮರಾಯ, युधिष्ठिर.
+
+## Languages
+1. Write story.py in English first, with `cues=lambda g,s,T,W:`. Use `W("line",n)` in cues and `wt('line',n)` in scenes for every moment that must hit a word.
+2. Write langs.py like `episodes/2027-01-02-dice-refused/langs.py`. For each language: `lines` (every line id), `text` (words on screen), `series`, `caption` (Instagram). Put `[n]` before the word that matches the n-th English word used in a `W` or `wt`, in rising order.
+3. Words on screen go through `tx('key','ENGLISH')`. Leave 155 px between title rows in other languages, because letters hang below the line, and look at a title close up.
+4. `sh kit/setup_indic.sh` once (voices, about 5 minutes), then `python3 kit/build.py EPISODE 1 voice --lang ta` (also te, kn, hi), then `python3 kit/listen_indic.py EPISODE 1 ta`. Below 0.8 on a line of three words or more: read what it heard, and reword or split the line. Then `look --lang ta` and `render --lang ta`.
+5. Read each line aloud in your head as a local would. Avoid words that are insults in that language (Telugu "na kodaka", Kannada "nan magane"). Speak of gods and elders with the respect people use at home.
+6. Speakers with a voice in every language: E, KR, KA, KU, YU, DU, SH, DR, VY (in `kit/indic.py`). Add a new one in all four languages.
+
 ## The concept (read this first)
 Kiran said it plainly on 1 January 2027: the channel is **What if**, and it needs **imagination**. A true story with a "What if" line on top is a documentary, and he found it boring. Older Reels that fit: what if the monsoon forgot its way, what if satellite clocks were one second off, what if the Delhi iron pillar rusted.
 
@@ -26,7 +40,7 @@ Every story changes ONE impossible thing about the world and then plays it out:
 
 Test before drawing anything: if the script still works after you delete the "what if", it is a documentary. Start again.
 
-Three parts: Part 1 shows the change and ends when it goes wrong. Part 2 makes it much worse and ends at the worst moment. Part 3 has the twist, the fix and the why so.
+One film of 75 to 110 seconds: hook, the famous moment, the changed choice, joy, then it goes wrong, the worst moment, why so, and a question people will argue about. Only if a story needs more than 3 minutes: three parts, each ending at a cliff.
 
 ## Story rules
 - Themes: the Mahabharata and the Ramayana first, then Indian history, geography, old crimes and mysteries, science.
@@ -38,11 +52,13 @@ Three parts: Part 1 shows the change and ends when it goes wrong. Part 2 makes i
 - Simple words, short lines. Show the title from the first frame. Part 3 ends with a one-line teaser for tomorrow's "what if".
 
 ## Film style (`kit/epic.js`)
-Start scenes.js with `epicMode();` (film captions and titles). One film can run 60 to 89 seconds; a part 30 to 50. Keep every Reel under 90 seconds.
+Start scenes.js with `epicMode();` (film captions and titles). One film runs 75 to 110 seconds.
 - `man` (full figure: `who` karna, krishna, arjuna, duryo, bhima, yudhi, nakula, sahadeva, or your own colours; `back`, `sit`, `walk`, `cape`, `crown`, arms with `reach`), `bust` (close-up face: eye, brow, smile, open, tear, veil, beard), `bowDown`, `hand`.
 - `lit(c, draw, {rim, dx, dy, a})` puts light on one edge of a dark figure. Use it for every person. Light must come from the side where the sun or lamp is.
 - Places and props: `eSky`, `eSun`, `rays`, `streaks`, `ridge`, `army`, `arrows`, `chariot`, `horse`, `wheel`, `bowShape`, `gada`, `throne`, `tent`, `torch`, `diya`, `trees`, `rain`, `petals`, `dust`, `embers`, `haze`, `foot`, `grade`, `flash`, `mukut`, `gtxt`.
-- Voices: E storyteller, KR, KA (men), KU (woman). Write Indian names as `{Karna}` in the spoken text and add new ones to NAMES in `kit/tts.py`.
+- Added for Abhimanyu (`episodes/2027-01-04-abhimanyu-way-out`, the first three-part film: copy it for the part label, hooks and end cards): `wheelTop` and `vyuha` (rings of soldiers from above and from a hill), `stoneRings`, `stoneWall`, `lady` (woman, full figure), `bustBack`, `pasa` (long dice), `partCard` (PART TWO / coming today), `bust` options `vc` (veil colours, `VEIL.gold`), `htop` (hair without a crown), `plain` (no jewellery).
+- Names already used in the kit (`ground`, `TH` and others) cannot be declared again in scenes.js: the page stops with "already been declared".
+- Voices: E storyteller, KR, KA (men), KU (woman), AB (young man), DU (proud king). Write Indian names as `{Karna}` in the spoken text and add new ones to NAMES in `kit/tts.py`.
 - Music: moods `e_open`, `e_krishna`, `e_twist`, `e_rise`, `e_war`, `e_glory`, `e_sad`, `e_none`.
 - Crowds and shadows never get grinning faces.
 
