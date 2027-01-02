@@ -17,6 +17,7 @@ One story a day, told in three Reels (Part 1, 2, 3), 30 to 50 seconds each. Part
 1. Write story.py in English first, with `cues=lambda g,s,T,W:`. Use `W("line",n)` in cues and `wt('line',n)` in scenes for every moment that must hit a word.
 2. Write langs.py like `episodes/2027-01-02-dice-refused/langs.py`. For each language: `lines` (every line id), `text` (words on screen), `series`, `caption` (Instagram). Put `[n]` before the word that matches the n-th English word used in a `W` or `wt`, in rising order.
 3. Words on screen go through `tx('key','ENGLISH')`. Leave 155 px between title rows in other languages, because letters hang below the line, and look at a title close up.
+To redo only some scenes of a finished film: `ONLY=0,1 python3 kit/build.py EPISODE 1 render`.
 4. `sh kit/setup_indic.sh` once (voices, about 5 minutes), then `python3 kit/build.py EPISODE 1 voice --lang ta` (also te, kn, hi), then `python3 kit/listen_indic.py EPISODE 1 ta`. Below 0.8 on a line of three words or more: read what it heard, and reword or split the line. Then `look --lang ta` and `render --lang ta`.
 5. Read each line aloud in your head as a local would. Avoid words that are insults in that language (Telugu "na kodaka", Kannada "nan magane"). Speak of gods and elders with the respect people use at home.
 6. Speakers with a voice in every language: E, KR, KA, KU, YU, DU, SH, DR, VY (in `kit/indic.py`). Add a new one in all four languages.
@@ -101,7 +102,7 @@ The order in PLAN.md matters: Part 3 of each story teases the next one on the li
 Other stories depend on `kit/`. Add new drawings and options, but do not change how existing ones look or behave.
 
 ## Posting times
-7:00 AM, 1:00 PM and 5:00 PM, India time. Part 1 ends with "Part two, coming today", Part 2 with "Part three, this evening".
+One story a day, five films, India time: English 7:00 AM, Hindi 10:00 AM, Tamil 1:00 PM, Telugu 5:00 PM, Kannada 8:00 PM, unless Kiran gives other times.
 
 ## Files for posting
-Instagram needs a public link to the MP4. Put each day's three files on the `media` branch, which holds only that day: make it fresh as an orphan branch and force-push that branch only. Never force-push `main`. Name them `YYYY-MM-DD-p1.mp4` and so on. Upload each part only shortly before it is posted, so the ending is not visible early.
+Instagram needs a public link to the MP4. Put each day's files on the `media` branch, which holds only that day: make it fresh as an orphan branch and force-push that branch only. Never force-push `main`. Name them `YYYY-MM-DD-story-en.mp4`, `-hi`, `-ta`, `-te`, `-kn`. Upload each film only shortly before it is posted.

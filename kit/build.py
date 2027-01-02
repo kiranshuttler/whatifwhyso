@@ -47,9 +47,10 @@ def work(a):
             ff.stdin.close(); assert ff.wait()==0; os.rename(tmp,f"{B}/seg/{i:02d}.mp4")
         b.close()
 def render():
-    T=json.load(open(B+"/timeline.json")); [os.remove(f) for f in glob.glob(B+"/seg/*")]
+    T=json.load(open(B+"/timeline.json")); only=[int(x) for x in os.environ.get("ONLY","").split(",") if x]   # ONLY=0,1 draws just those scenes again
+    if not only: [os.remove(f) for f in glob.glob(B+"/seg/*")]
     cuts=[round(s[1]*F) for s in T["scenes"]]+[round(T["total"]*F)]; n=2; load=[0]*n; J=[[] for _ in range(n)]
-    for i in sorted(range(len(cuts)-1),key=lambda i:cuts[i]-cuts[i+1]): k=load.index(min(load)); load[k]+=cuts[i+1]-cuts[i]; J[k].append((i,cuts[i],cuts[i+1]))
+    for i in sorted(only or range(len(cuts)-1),key=lambda i:cuts[i]-cuts[i+1]): k=load.index(min(load)); load[k]+=cuts[i+1]-cuts[i]; J[k].append((i,cuts[i],cuts[i+1]))
     with mp.get_context("fork").Pool(n) as P: P.map(work,list(enumerate(J)),1)
     open(B+"/list.txt","w").write("".join(f"file 'seg/{i:02d}.mp4'\n" for i in range(len(cuts)-1)))
     j=subprocess.run(["ffmpeg","-hide_banner","-i",B+"/mix.wav","-af","loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json","-f","null","-"],capture_output=True,text=True).stderr; m=json.loads(j[j.rindex("{"):j.rindex("}")+1])
