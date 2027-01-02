@@ -4,6 +4,7 @@ Marks: `[ ]` planned, `[~]` made and waiting for a yes, `[>]` approved and sched
 - [x] 2027-01-01 Skeleton Lake: the bones at Roopkund (history, geography)
 - [-] 2027-01-02 The Fake Officer: the 1987 Opera House robbery in Bombay, still unsolved (old crime). The "officers" were job applicants who had been fooled; only the unknown leader was the thief. (Parked on 2 January: old documentary type, not approved. Do not show or post.)
 - [-] 2027-01-03 The Village That Left: Kuldhara, Rajasthan (history). Legend of one night, but 37 people still lived there in 1890; dry wells, hard taxes, an earthquake study that other researchers dispute; nobody is sure. (Parked on 2 January: old documentary type, not approved. Do not show or post.)
+- [>] 2027-01-03 What if Yudhishthira refused the dice? (episodes/2027-01-02-dice-refused, five languages.) Approved and posted from the chat where it was made, not by the daily tasks.
 - [ ] 2027-01-04 What if Abhimanyu knew the way out? Subhadra stays awake and he hears the whole secret of the Chakravyuha. He comes out alive, but the gap he opened stays open: King Yudhishthira is taken, the war is lost at the dice, and Abhimanyu is kept in a wheel of stone, where his mother once more tells him the way out. Why so: in Vyasa's text he says he cannot come out (Drona Parva 33); the womb story came later; babies really do hear their mother's voice in the last months before birth. (Already made in three parts in episodes/2027-01-04-abhimanyu-way-out. Turn it into ONE film and add the four languages. Do not draw it again.)
 - [ ] 2027-01-05 What if nobody reminded Hanuman? The sea, a hundred yojanas, and every hero afraid. He does not know who he is. Why so: the curse that hid his powers until someone reminded him (Kishkindha Kanda, Uttara Kanda).
 - [ ] 2027-01-06 What if Ekalavya refused to give his thumb? One no to Drona, and Arjuna is not the best archer any more. Why so: why Drona asked for it (Adi Parva).
@@ -18,5 +19,4 @@ Marks: `[ ]` planned, `[~]` made and waiting for a yes, `[>]` approved and sched
 ## Extra videos (one-offs Kiran asked for; not part of the daily plan)
 - The Honest Captain: the 1980 Bombay Test. Posted 2027-01-01.
 - The Mind Reading Screen: what if the stadium screen showed every player's thoughts? Made on 2027-01-01. Kiran found it too silly and childish: not posted, do not copy its style.
-- What if Karna said yes? The Mahabharata, film style. Posted 2027-01-01. Most views of all films. Tamil, Telugu, Kannada and Hindi versions made on 2027-01-02, handled only in the chat where they were made.
-- What if Yudhishthira refused the dice (episodes/2027-01-02-dice-refused, five languages): made on 2027-01-02, handled only in the chat where it was made.
+- What if Karna said yes? The Mahabharata, film style. Posted 2027-01-01. Most views of all films. Tamil, Telugu, Kannada and Hindi versions approved for 2027-01-02, posted from the chat where they were made.
