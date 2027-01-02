@@ -63,7 +63,10 @@ def mix(T,wav,moods,cues,out):
         elif kind=="cheer": d=d or 2;u=tt(d);add(X,t,noise(d,450,2600)*(.7+.3*np.sin(2*np.pi*5.3*u))*np.minimum(1,u/.25)*np.minimum(1,(d-u)/.8),.26*v,p)
         elif kind=="ha": [add(X,t+q*.15,noise(.11,500,1900)*np.sin(np.pi*tt(.11)/.11),.3*v*(1-q*.09),(-.4,.4)[q%2]) for q in range(7)]
         elif kind=="bells": [add(X,t+k*.3,kal(m,1.2),.12*v,(-.3,.3)[k%2]) for k,m in enumerate((76,79,76,81,76,79,83,81))]
-    for c in cues(g,dict((a,b) for a,b in sc),T): fx(*c)
+    def W(id,n):   # time of the n-th English word, in any language
+        q=g[id]; w=[x[1] for ch in q["chunks"] for x in ch]
+        return q["cue"].get(n,q["t0"]+(q["t1"]-q["t0"])*min(1,n/q["en"])) if "cue" in q else w[n] if n<len(w) else q["t1"]
+    for c in (cues(g,dict((a,b) for a,b in sc),T,W) if cues.__code__.co_argcount>3 else cues(g,dict((a,b) for a,b in sc),T)): fx(*c)
     pan=dict(N=0,W=0,I=-.12,Y=.12,M=.05)
     for l in T["lines"]:
         a,_=sf.read(f"{wav}/{l['id']}.wav",dtype="float64"); a=sosfilt(butter(2,75,"high",fs=SR,output="sos"),a); a*=.115/np.sqrt((a[np.abs(a)>.02]**2).mean()); a=np.tanh(a*1.6)/1.6

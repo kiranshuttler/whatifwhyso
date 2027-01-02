@@ -1,4 +1,4 @@
-import re,json,numpy as np,soundfile as sf
+import re,json,unicodedata,numpy as np,soundfile as sf
 SR=48000;FPS=30
 def wgt(x,near=True):
     y=re.sub(r"\W","",x); return (4.2*len(y) if near and y.isdigit() else len(y))+1.6   # spoken numbers are long
@@ -25,7 +25,7 @@ def pick(sil,segs,d):
     for q,s in zip(p,best[1]):
         if abs((s[1]-sum(x[2]-x[1] for x in sil if x[1]<s[1]))/sp-q)>.13: return None   # no pause fits: spread the words evenly
     return list(best[1])
-def make(lines,scenes,wav,meta,tail=1.6,align="long"):
+def make(lines,scenes,wav,meta,tail=1.6,align="long",exact=None,cue=None,en=None):
     t=.12;L=[]
     for l in lines:
         id,sp,cap,tts,gap=l[:5]; a,_=sf.read(f"{wav}/{id}.wav",dtype="float32"); d=len(a)/SR; hop=SR//FPS; n=int(np.ceil(len(a)/hop))
@@ -46,10 +46,12 @@ def make(lines,scenes,wav,meta,tail=1.6,align="long"):
         for k,s in enumerate(segs):
             ws=s.split(); w=np.array([wgt(x,align=='near') for x in ws]); c=np.concatenate([[0],np.cumsum(w)/w.sum()])
             for q,x in enumerate(ws): words.append([x,round(t+b[2*k]+c[q]*(b[2*k+1]-b[2*k]),3)])
-        ln=lambda c:sum(len(y[0])+1 for y in c)-1; ph=[[]]
+        if exact: words=[[x,round(t+s,3)] for x,s in zip(cap.split(),exact[id])]
+        vis=(lambda x:sum(unicodedata.category(q)[0]!="M" for q in x)*1.3) if exact else len   # vowel signs take little room
+        ln=lambda c:sum(vis(y[0])+1 for y in c)-1; ph=[[]]
         for x in words:
             ph[-1].append(x)
-            if re.search(r"[.,…!?:]$",x[0]): ph.append([])
+            if re.search(r"[.,…!?:।]$",x[0]): ph.append([])
         ph=[c for c in ph if c];ch=[]
         for c in ph:
             if ch and ln(ch[-1])+1+ln(c)<=27 and not (ch[-1][-1][0][-1] in "." and (ln(c)>16 or c[-1][0][-1]=="…")): ch[-1]=ch[-1]+c; continue
@@ -58,7 +60,7 @@ def make(lines,scenes,wav,meta,tail=1.6,align="long"):
                 if cur and k>1 and ln(cur)+len(x[0])/2>=tgt: ch.append(cur);cur=[];k-=1
                 cur.append(x)
             ch.append(cur)
-        L.append(dict(id=id,sp=sp,t0=round(t,3),t1=round(t+d,3),env=[round(float(v),3) for v in env],chunks=ch,nocap=bool(len(l)>5 and l[5]))); t+=d+gap
+        L.append(dict(id=id,sp=sp,t0=round(t,3),t1=round(t+d,3),env=[round(float(v),3) for v in env],chunks=ch,nocap=bool(len(l)>5 and l[5]),**(dict(cue={n:words[i][1] for n,i in cue[id].items()},en=en[id]) if exact else {}))); t+=d+gap
     total=round(t+tail,2); g={l["id"]:l for l in L}
     sc=[[s[0],0 if i==0 else round(g[s[1]]["t0"]-.35,3)] for i,s in enumerate(scenes)]
     return dict(total=total,lines=L,scenes=sc,**meta)

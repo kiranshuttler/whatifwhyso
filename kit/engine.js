@@ -3,7 +3,7 @@ let T;const LN={};const SC={},TR={};
 function init(tl){T=tl;T.lines.forEach(l=>LN[l.id]=l)}
 const ST=n=>T.scenes.find(s=>s[0]==n)[1];                    // start time of a scene
 const EN=n=>{const i=T.scenes.findIndex(s=>s[0]==n);return i+1<T.scenes.length?T.scenes[i+1][1]:T.total};
-const wt=(id,n)=>{let k=0;for(const ch of LN[id].chunks)for(const w of ch){if(k++==n)return w[1]}return LN[id].t1}; // time of the n-th word
+const wt=(id,n)=>{let k=0;const q=LN[id];if(q.cue)return q.cue[n]??q.t0+(q.t1-q.t0)*Math.min(1,n/q.en);/* other languages: marked word, or the same share of the line */for(const ch of LN[id].chunks)for(const w of ch){if(k++==n)return w[1]}return LN[id].t1}; // time of the n-th word
 function say(sp,t){for(const l of T.lines)if(l.sp==sp&&t>=l.t0&&t<=l.t1+.05){const f=(t-l.t0)*30,i=Math.floor(f);return cl(lerp(l.env[i]||0,l.env[i+1]||0,f-i))}return 0}
 const talking=(sp,t)=>T.lines.some(l=>l.sp==sp&&t>=l.t0-.1&&t<=l.t1+.1);
 const cam=(c,s,cx,cy,dx,dy,fn,rot=0)=>{c.save();c.translate(540+dx,960+dy);c.scale(s,s);c.rotate(rot);c.translate(-cx,-cy);fn();c.restore()};
