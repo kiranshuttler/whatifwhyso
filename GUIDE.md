@@ -42,7 +42,9 @@ Start scenes.js with `epicMode();` (film captions and titles). One film can run 
 - `man` (full figure: `who` karna, krishna, arjuna, duryo, bhima, yudhi, nakula, sahadeva, or your own colours; `back`, `sit`, `walk`, `cape`, `crown`, arms with `reach`), `bust` (close-up face: eye, brow, smile, open, tear, veil, beard), `bowDown`, `hand`.
 - `lit(c, draw, {rim, dx, dy, a})` puts light on one edge of a dark figure. Use it for every person. Light must come from the side where the sun or lamp is.
 - Places and props: `eSky`, `eSun`, `rays`, `streaks`, `ridge`, `army`, `arrows`, `chariot`, `horse`, `wheel`, `bowShape`, `gada`, `throne`, `tent`, `torch`, `diya`, `trees`, `rain`, `petals`, `dust`, `embers`, `haze`, `foot`, `grade`, `flash`, `mukut`, `gtxt`.
-- Voices: E storyteller, KR, KA (men), KU (woman). Write Indian names as `{Karna}` in the spoken text and add new ones to NAMES in `kit/tts.py`.
+- Added for Abhimanyu (`episodes/2027-01-04-abhimanyu-way-out`, the first three-part film: copy it for the part label, hooks and end cards): `wheelTop` and `vyuha` (rings of soldiers from above and from a hill), `stoneRings`, `stoneWall`, `lady` (woman, full figure), `bustBack`, `pasa` (long dice), `partCard` (PART TWO / coming today), `bust` options `vc` (veil colours, `VEIL.gold`), `htop` (hair without a crown), `plain` (no jewellery).
+- Names already used in the kit (`ground`, `TH` and others) cannot be declared again in scenes.js: the page stops with "already been declared".
+- Voices: E storyteller, KR, KA (men), KU (woman), AB (young man), DU (proud king). Write Indian names as `{Karna}` in the spoken text and add new ones to NAMES in `kit/tts.py`.
 - Music: moods `e_open`, `e_krishna`, `e_twist`, `e_rise`, `e_war`, `e_glory`, `e_sad`, `e_none`.
 - Crowds and shadows never get grinning faces.
 

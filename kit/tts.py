@@ -5,9 +5,11 @@ SR=48000; MODELS=os.environ.get("KIT_MODELS",os.path.join(os.path.dirname(os.pat
 # voice, speed, pitch shift in semitones
 VO={"N":("af_heart",.93,0),"W":("am_puck",.93,1.4),"I":("af_bella",.80,3.6),"Y":("bm_george",.88,-0.6),"M":("am_fenrir",.92,-2.2),
     "P":("am_fenrir",.98,-1.0),"B":("am_michael",1.02,1.6),"U":("am_liam",1.0,1.0),"Z":("bm_daniel",.86,-2.4),
-    "E":("am_fenrir",.95,-2.4),"KR":("bm_george",.84,-0.8),"KA":("am_onyx",.88,-1.0),"KU":("af_heart",.78,-0.6)}  # P batter, B bowler, U fan, Z boss
+    "E":("am_fenrir",.95,-2.4),"KR":("bm_george",.84,-0.8),"KA":("am_onyx",.88,-1.0),"KU":("af_heart",.78,-0.6),
+    "AB":("am_michael",.90,0.9),"DU":("am_onyx",.84,-2.0)}  # P batter, B bowler, U fan, Z boss, AB young man, DU proud king
 NAMES={"Karna":"kˈɑːɹnə","Krishna":"kɹˈɪʃnə","Kunti's":"kˈʊntiz","Kunti":"kˈʊnti","Pandavas":"pˈɑːndəvəz","Pandava":"pˈɑːndəvə","Arjuna":"ˈɑːɹdʒʊnə","Duryodhana":"dˌʊɹjˈoʊdənə",
-    "Mahabharata":"məhˌɑːbˈɑːɹətə","Bhishma":"bˈiːʃmə","Drona":"dɹˈoʊnə","Abhimanyu":"ˌʌbɪmˈʌnjuː","Ramayana":"ɹˌɑːmˈɑːjənə","Hanuman":"hˈʌnʊmˌɑːn","Ravana":"ɹˈɑːvənə","Sita":"sˈiːtɑː","Rama":"ɹˈɑːmə","Lakshmana":"lˈʌkʃmənə","Lanka":"lˈʌŋkɑː"}
+    "Mahabharata":"məhˌɑːbˈɑːɹətə","Bhishma":"bˈiːʃmə","Drona":"dɹˈoʊnə","Abhimanyu":"ˌʌbɪmˈʌnjuː","Ramayana":"ɹˌɑːmˈɑːjənə","Hanuman":"hˈʌnʊmˌɑːn","Ravana":"ɹˈɑːvənə","Sita":"sˈiːtɑː","Rama":"ɹˈɑːmə","Lakshmana":"lˈʌkʃmənə","Lanka":"lˈʌŋkɑː",
+    "Subhadra":"sʊbˈʌdɹɑː","Chakravyuha":"tʃˌʌkɹəvjˈuːhə","Yudhishthira":"jʊdˈɪʃtɪɹə","Drona's":"dɹˈoʊnəz","Vyasa's":"vjˈɑːsəz","Vyasa":"vjˈɑːsə"}
 def make(lines,out):
     from kokoro_onnx import Kokoro
     k=Kokoro(f"{MODELS}/kokoro.onnx",f"{MODELS}/voices.bin"); os.makedirs(out,exist_ok=True)
